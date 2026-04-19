@@ -2,6 +2,6 @@
 
 internal struct CustomAttrInfo
 {
-	public IntPtr attrs; // Il2CppCustomAttrInfo*->attrs
-	public uint count;   // Il2CppCustomAttrInfo*->count
+	public IntPtr attrs;
+	public uint count;
 }

@@ -21,7 +21,7 @@ internal class CustomAttribute
 				return list;
 
 			uint length = Il2CppApi.il2cpp_array_length(attrArray);
-			int headerSize = IntPtr.Size * 4; // usually safe for Il2CppArray on 64-bit, but see note below
+			int headerSize = IntPtr.Size * 4;
 
 			for (uint i = 0; i < length; i++)
 			{

@@ -65,7 +65,7 @@ internal unsafe class Field
 		{
 			case Il2CppTypeEnum.IL2CPP_TYPE_BOOLEAN:
 				{
-					byte value = 0; // bool is typically 1 byte in IL2CPP storage
+					byte value = 0;
 					Il2CppApi.il2cpp_field_static_get_value(pointer, &value);
 					return value != 0;
 				}
