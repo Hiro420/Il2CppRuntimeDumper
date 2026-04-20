@@ -47,6 +47,9 @@ public class Program
 
 		CSharp csharp = new CSharp();
 		csharp.GenerateStub();
+
+		DummyDll dummyDll = new DummyDll();
+		dummyDll.GenerateAll();
 	}
 
 	[DllImport("user32.dll", SetLastError = true)]

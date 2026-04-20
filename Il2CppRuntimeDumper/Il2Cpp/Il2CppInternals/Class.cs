@@ -160,6 +160,27 @@ internal unsafe class Class
 		return Il2CppApi.il2cpp_class_get_type_token(pointer);
 	}
 
+	public Type? GetEnumBaseType()
+	{
+		Type enumBaseTypePtr = new Type() { pointer = Il2CppApi.il2cpp_class_enum_basetype(this.pointer) };
+		if (enumBaseTypePtr.pointer == 0)
+		{
+			var fields = ClassGetFields();
+			foreach (var field in fields)
+			{
+				string fieldName = field.GetName();
+				if (fieldName == "value__")
+				{
+					enumBaseTypePtr = field.GetType();
+					break;
+				}
+			}
+		}
+		if (enumBaseTypePtr.pointer == 0)
+			return null;
+		return enumBaseTypePtr;
+	}
+
 
 	public List<Class> Interfaces => ClassGetInterfaces();
 	public List<Class> NestedTypes => ClassGetNestedTypes();

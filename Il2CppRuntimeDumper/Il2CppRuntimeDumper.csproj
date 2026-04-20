@@ -20,6 +20,10 @@
     <BuildingInsidePublish Condition="'$(DotNetPublish)' == 'true'">true</BuildingInsidePublish>
   </PropertyGroup>
 
+  <ItemGroup>
+    <PackageReference Include="Mono.Cecil" Version="0.11.6" />
+  </ItemGroup>
+
   <Target Name="CustomBuild" BeforeTargets="Build" Condition="'$(BuildingInsidePublish)' != 'true'">
     <Exec Command="dotnet publish -r win-x64 -c $(Configuration) -p:DotNetPublish=true" />
   </Target>
